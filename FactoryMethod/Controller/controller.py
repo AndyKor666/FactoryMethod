@@ -1,16 +1,15 @@
-from Models.concrete_creator_a import ConcreteCreatorA
-from Models.concrete_creator_b import ConcreteCreatorB
+class ClientController:
 
-class FactoryController:
-    def __init__(self, view):
+    def __init__(self, factory, view):
+        self.factory = factory
         self.view = view
 
-    def run_creator_a(self):
-        creator = ConcreteCreatorA()
-        result = creator.someOperation()
-        self.view.show_result(result)
+    def someOperation(self):
+        productA = self.factory.createProductA()
+        productB = self.factory.createProductB()
 
-    def run_creator_b(self):
-        creator = ConcreteCreatorB()
-        result = creator.someOperation()
-        self.view.show_result(result)
+        res1 = productA.usefulFunctionA()
+        res2 = productB.usefulFunctionB()
+        res3 = productB.anotherUsefulFunctionB(productA)
+
+        self.view.show_result(res1, res2, res3)
